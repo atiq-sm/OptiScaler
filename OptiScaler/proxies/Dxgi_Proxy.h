@@ -41,7 +41,13 @@ class DxgiProxy
         }
         else
         {
-            _dll = module;
+            // Being handed our own module means GetProcAddress below would resolve our own
+            // exported CreateDXGIFactory* thunks, which call straight back into these hooks and
+            // recurse until the stack dies. Fall back to the real system module instead.
+            _dll = (module == dllModule) ? originalModule : module;
+
+            if (_dll == nullptr)
+                _dll = NtdllProxy::LoadLibraryExW_Ldr(L"dxgi.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
         }
 
         if (_dll == nullptr)

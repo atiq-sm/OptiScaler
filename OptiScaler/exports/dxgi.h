@@ -89,24 +89,47 @@ struct dxgi_dll
 
 HRESULT WINAPI _CreateDXGIFactory(REFIID riid, IDXGIFactory** ppFactory)
 {
-    return DxgiProxy::CreateDxgiFactory_()(riid, ppFactory);
+    auto fn = DxgiProxy::CreateDxgiFactory_();
+    if (fn == nullptr)
+        return E_FAIL;
+
+    return fn(riid, ppFactory);
 }
 
 HRESULT WINAPI _CreateDXGIFactory1(REFIID riid, IDXGIFactory1** ppFactory)
 {
-    return DxgiProxy::CreateDxgiFactory1_()(riid, ppFactory);
+    auto fn = DxgiProxy::CreateDxgiFactory1_();
+    if (fn == nullptr)
+        return E_FAIL;
+
+    return fn(riid, ppFactory);
 }
 
 HRESULT WINAPI _CreateDXGIFactory2(UINT flags, REFIID riid, IDXGIFactory2** ppFactory)
 {
-    return DxgiProxy::CreateDxgiFactory2_Hooked()(flags, riid, ppFactory);
+    auto fn = DxgiProxy::CreateDxgiFactory2_Hooked();
+    if (fn == nullptr)
+        return E_FAIL;
+
+    return fn(flags, riid, ppFactory);
 }
 
-HRESULT WINAPI _DXGIDeclareAdapterRemovalSupport() { return DxgiProxy::DeclareAdepterRemovalSupport_()(); }
+HRESULT WINAPI _DXGIDeclareAdapterRemovalSupport()
+{
+    auto fn = DxgiProxy::DeclareAdepterRemovalSupport_();
+    if (fn == nullptr)
+        return E_FAIL;
+
+    return fn();
+}
 
 HRESULT WINAPI _DXGIGetDebugInterface1(UINT flags, REFIID riid, void** pDebug)
 {
-    return DxgiProxy::GetDebugInterface_()(flags, riid, pDebug);
+    auto fn = DxgiProxy::GetDebugInterface_();
+    if (fn == nullptr)
+        return E_FAIL;
+
+    return fn(flags, riid, pDebug);
 }
 
 HRESULT WINAPI _DXGIDisableVBlankVirtualization()
